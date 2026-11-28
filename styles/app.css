@@ -186,3 +186,15 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Vetrina «Le mie app» in lavori.html */
+.store-row .badge-play img{height:62px;width:auto;margin:-7px 0}
+.store-row a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}
+.vetrina-app-larga{grid-template-columns:1fr}
+@media (min-width:900px){
+  .vetrina-app-larga{grid-template-columns:1fr}
+  .vetrina-app-larga .shots{display:flex;overflow-x:auto}
+  .vetrina-app-larga .shots li{flex:0 0 min(14vw,170px)}
+}
+.vetrina-app .cta-link{display:inline-block;margin-top:.5rem}
+.vetrina-app .shots:focus-visible{outline:2px solid currentColor;outline-offset:2px}

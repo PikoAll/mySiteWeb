@@ -13,9 +13,6 @@ PAGE = ROOT / "lavori.html"
 # work name (the h3 of its card) -> host its link must point to
 WORKS = {
     "traslochimalusardi.it": "traslochimalusardi.it",
-    "Crucidev": "play.google.com",
-    "PienoGiusto": "apps.apple.com",
-    "MentalLoad": "apps.apple.com",
     "portfolio.pikobit.it": "portfolio.pikobit.it",
     "lezioni.pikobit.it": "lezioni.pikobit.it",
 }
@@ -81,7 +78,7 @@ def test_no_work_name_outside_the_listed_ones():
     assert len(p.cards) == len(WORKS)
     main = re.search(r"<main\b.*?</main>", PAGE.read_text(encoding="utf-8"), re.S).group(0)
     hosts = set(re.findall(r'href="https?://([^/"?]+)', main))
-    assert hosts <= set(WORKS.values())
+    assert hosts <= set(WORKS.values()) | {"apps.apple.com", "play.google.com"}
 
 
 def test_page_is_in_the_sitemap_and_linked_from_about_and_menu():

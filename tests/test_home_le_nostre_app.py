@@ -1,4 +1,4 @@
-"""Home: sezione «Le nostre app» con CruciDev, PienoGiusto e MentalLoad."""
+"""Home: sezione «Le nostre app», solo un assaggio. La vetrina completa sta in lavori.html."""
 import re
 from pathlib import Path
 
@@ -16,29 +16,23 @@ def test_titolo_e_tre_app():
     s = _sezione()
     assert "<h2" in s and "Le nostre app" in s
     for nome in ("CruciDev", "PienoGiusto", "MentalLoad"):
-        assert re.search(rf"<h3[^>]*>(?:<[^>]+>)*\s*{nome}", s, re.I), nome
+        assert nome in s, nome
 
 
-def test_link_alle_pagine_e_badge():
+def test_rimanda_alla_vetrina_in_lavori():
     s = _sezione()
-    assert 'href="app-pienogiusto.html"' in s
-    assert 'href="app-mentalload.html"' in s
-    assert "https://apps.apple.com/it/app/pienogiusto/id6837226724" in s
-    assert "https://apps.apple.com/it/app/mentalload/id6837226677" in s
-    assert "https://play.google.com/store/apps/details?id=it.pikobit.crucidev" in s
-    assert s.count("presto su Google Play") == 2
+    assert 'href="lavori.html#le-mie-app"' in s
 
 
-def test_screenshot_con_alt_e_dimensioni_e_lazy():
+def test_e_un_assaggio_senza_screenshot_ne_badge():
     s = _sezione()
-    imgs = re.findall(r"<img\b[^>]*>", s)
-    shots = [i for i in imgs if "badge" not in i]
-    assert len(shots) >= 4
-    for i in shots:
-        assert re.search(r'alt="[^"]+"', i) and "width=" in i and "height=" in i
-        assert 'loading="lazy"' in i
-        src = re.search(r'src="([^"]+)"', i).group(1)
-        assert (ROOT / src).exists(), src
+    assert "<img" not in s, "le schermate stanno in lavori.html"
+    assert len(re.sub(r"<[^>]+>", " ", s).split()) <= 90, "testo troppo lungo per un assaggio"
+
+
+def test_nomina_entrambi_gli_store_di_crucidev():
+    s = _sezione()
+    assert "App Store" in s and "Google Play" in s
 
 
 def test_senza_eyebrow_e_card_annidate():
