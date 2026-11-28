@@ -66,7 +66,7 @@ Regole che ne derivano:
 |---|---|---|
 | `<title>` | il titolo blu nei risultati di Google | ≤ 60 caratteri, finisce con " \| Pikobit" (blog: "- Blog Pikobit") |
 | `meta description` | le due righe grigie sotto il titolo | ≤ 155 caratteri, parola chiave + città nei primi 120, "Preventivo gratuito" se ci sta |
-| `meta robots` | dice a Google cosa può mostrare | `index, follow, max-image-preview:large, max-snippet:-1`; la privacy resta `noindex` |
+| `meta robots` | dice a Google cosa può mostrare | `index, follow, max-image-preview:large, max-snippet:-1` su ogni pagina, privacy compresa; `noindex` solo sulla 404 |
 | `link canonical` | l'indirizzo "ufficiale" della pagina | un URL pulito, senza spazi o a capo |
 | Open Graph (`og:*`) | l'anteprima quando il link si condivide su WhatsApp, Facebook, LinkedIn | `og:description` = meta description, immagine 1200×630 del brand |
 | Twitter (`twitter:*`) | la stessa anteprima per X | title e description uguali agli `og:` |

@@ -29,7 +29,7 @@ def test_files_to_urls():
 
 
 def test_noindex_pages_are_not_sent():
-    assert indexnow.files_to_urls(["privacy.html"]) == []
+    assert indexnow.files_to_urls(["404.html"]) == []
 
 
 def test_payload():
