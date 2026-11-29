@@ -224,6 +224,7 @@ python3 -m http.server 8100 --directory _site          # il sito come sarà onli
   (Java/Spring Boot, Python, C/C++, Flutter/Dart, Kotlin/Android Studio,
   Angular, React, HTML/CSS/JavaScript, WordPress su richiesta, PostgreSQL,
   MySQL, architettura pulita, design pattern, test automatici).
-- **Google Maps**: link "Trovami su Google Maps" nel footer e in Contatti; il
-  link "Lascia una recensione" è pronto in `contact.html` come commento, finché
-  Giuseppe non fornisce l'indirizzo vero.
+- **Google Maps**: link "Trovami su Google Maps" nel footer e in Contatti. Il
+  link "Lascia una recensione" non c'è: si aggiunge in `contact.html` solo con
+  l'indirizzo vero del profilo Google Business (Chiedi recensioni -> copia
+  link).
