@@ -28,6 +28,7 @@ bersaglio:
 |---|---|---|
 | Home (`index.html`) | programmatore e web designer a Monopoli | title, testo |
 | `programmatore-monopoli.html` | realizzazione / creazione siti web a Monopoli | title, h1 |
+| `realizzazione-siti-web-monopoli.html` | realizzazione siti web a Monopoli (pagina dedicata dal 30/11/2026; la frase è ancora anche nella pagina Monopoli: tenere d'occhio la sovrapposizione in Search Console) | title, h1 |
 | `web-designer-monopoli.html` | web designer a Monopoli (siti su misura) | title, h1 |
 | `gestionali-monopoli.html` | gestionali su misura a Monopoli | title, h1 |
 | `sviluppo-software-monopoli.html` | sviluppo software a Monopoli (software su misura, automazioni, integrazioni, backend Java) | title, h1 |
