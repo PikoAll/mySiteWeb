@@ -134,6 +134,18 @@ test("usable at 360px: inside the screen, no horizontal scroll", async ({ page }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
 
+test("phone 390x844: banner at most 170px tall, Rifiuta and Accetta visible", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("index.html");
+  const box = await banner(page).boundingBox();
+  expect(box.height).toBeLessThanOrEqual(170);
+  for (const name of ["Rifiuta", "Accetta"]) {
+    await expect(banner(page).getByRole("button", { name, exact: true })).toBeInViewport({ ratio: 1 });
+  }
+  // nothing is cut off inside the banner
+  expect(await banner(page).evaluate((e) => e.scrollHeight <= e.clientHeight)).toBe(true);
+});
+
 test("keyboard: first tab stops are in the banner, Enter decides, Escape rejects", async ({ page }) => {
   await page.goto("index.html");
   const focused = () => page.evaluate(() => document.activeElement.textContent.trim());
