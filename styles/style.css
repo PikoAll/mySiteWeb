@@ -2143,6 +2143,47 @@ section {
   outline-offset: 2px;
 }
 
+/* Telefono: il banner resta sotto il 20% dello schermo (170px su 844),
+   con Rifiuta e Accetta sempre visibili. Il titolo resta per i lettori
+   di schermo (aria-labelledby) ma non occupa spazio. */
+@media screen and (max-width: 600px) {
+  .cookie-banner {
+    bottom: 8px;
+    width: calc(100% - 16px);
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+  .cookie-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .cookie-text {
+    margin: 0 28px 8px 0;
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+  .cookie-actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .cookie-btn {
+    flex: 1 1 0;
+    min-height: 44px;
+    padding: 0.3em 0.8em;
+  }
+  .cookie-close {
+    top: 2px;
+    right: 2px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
 /* privacy.html: cookie table */
 .privacy h2 {
   margin-top: 1.6em;
