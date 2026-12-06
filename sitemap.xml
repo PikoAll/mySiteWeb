@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://pikobit.it/</loc>
-        <lastmod>2026-11-28</lastmod>
+        <lastmod>2026-12-03</lastmod>
         <priority>1.0</priority>
     </url>
     <url>
@@ -12,12 +12,12 @@
     </url>
     <url>
         <loc>https://pikobit.it/lavori.html</loc>
-        <lastmod>2026-11-28</lastmod>
+        <lastmod>2026-11-29</lastmod>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pikobit.it/contact.html</loc>
-        <lastmod>2026-09-29</lastmod>
+        <lastmod>2026-11-29</lastmod>
         <priority>0.8</priority>
     </url>
      <url>
@@ -299,7 +299,7 @@
     </url>
     <url>
         <loc>https://pikobit.it/crucidev/privacy/</loc>
-        <lastmod>2026-09-24</lastmod>
+        <lastmod>2026-11-29</lastmod>
         <priority>0.3</priority>
     </url>
     <url>
@@ -464,7 +464,7 @@
     </url>
     <url>
         <loc>https://pikobit.it/programmatore-lecce.html</loc>
-        <lastmod>2026-11-28</lastmod>
+        <lastmod>2026-12-02</lastmod>
         <priority>0.8</priority>
     </url>
     <url>
@@ -499,7 +499,7 @@
     </url>
     <url>
         <loc>https://pikobit.it/mentalload/privacy/</loc>
-        <lastmod>2026-11-21</lastmod>
+        <lastmod>2026-11-30</lastmod>
         <priority>0.3</priority>
     </url>
     <url>
@@ -519,7 +519,7 @@
     </url>
     <url>
         <loc>https://pikobit.it/privacy.html</loc>
-        <lastmod>2026-11-17</lastmod>
+        <lastmod>2026-11-13</lastmod>
         <priority>0.3</priority>
     </url>
 </urlset>
