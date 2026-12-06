@@ -54,21 +54,29 @@ test("before the choice: banner shown, no request to Google, no _ga cookie", asy
   ]);
 });
 
-test("Accetta: gtag.js loads, only analytics_storage is granted", async ({ page }) => {
+test("analytics only runs on pikobit.it and www.pikobit.it", async ({ page }) => {
+  await page.goto("index.html");
+  const ask = (h) => page.evaluate((x) => window.PikoConsent.analyticsAllowed(x), h);
+  expect(await ask("pikobit.it")).toBe(true);
+  expect(await ask("www.pikobit.it")).toBe(true);
+  for (const h of ["localhost", "127.0.0.1", "pikobit-site.pages.dev", "pikobit.it.evil.com", ""]) {
+    expect(await ask(h), h).toBe(false);
+  }
+});
+
+test("Accetta on the local server: choice saved, nothing sent to Google", async ({ page }) => {
   const hits = await watchGoogle(page);
   await page.goto("websites.html");
   await banner(page).getByRole("button", { name: "Accetta", exact: true }).click();
   await expect(banner(page)).toHaveCount(0);
-  await expect.poll(() => hits.length).toBe(1);
-  expect(hits[0]).toContain("googletagmanager.com/gtag/js?id=G-TVGN1XBX7H");
-  expect((await consentCalls(page)).at(-1)).toEqual(["update", { analytics_storage: "granted" }]);
-  const config = await page.evaluate(() => window.dataLayer.find((a) => a[0] === "config"));
-  expect(config[2]).toEqual({ allow_google_signals: false, allow_ad_personalization_signals: false });
+  await page.waitForTimeout(500);
+  expect(hits).toEqual([]);
   expect((await saved(page)).choice).toBe("granted");
-  // next page: loads GA straight away, no banner
+  // next page: still no request, no banner
   await page.goto("about.html");
   await expect(banner(page)).toHaveCount(0);
-  await expect.poll(() => hits.length).toBe(2);
+  await page.waitForTimeout(500);
+  expect(hits).toEqual([]);
 });
 
 test("Rifiuta: no GA, and the banner does not come back on reload", async ({ page }) => {

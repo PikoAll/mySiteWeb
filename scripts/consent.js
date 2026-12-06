@@ -65,7 +65,14 @@
 
   var loaded = false;
 
+  // Analytics only on the real site: local previews, tests and pages.dev
+  // previews must not pollute the numbers.
+  function analyticsAllowed(host) {
+    return host === "pikobit.it" || host === "www.pikobit.it";
+  }
+
   function startAnalytics() {
+    if (!analyticsAllowed(location.hostname)) return;
     window["ga-disable-" + GA_ID] = false;
     gtag("consent", "update", { analytics_storage: "granted" });
     if (loaded) return;
@@ -196,7 +203,11 @@
     open(link);
   });
 
-  window.PikoConsent = { open: open, version: VERSION };
+  window.PikoConsent = {
+    open: open,
+    version: VERSION,
+    analyticsAllowed: analyticsAllowed,
+  };
 
   var saved = read();
   if (saved && saved.choice === "granted") startAnalytics();
