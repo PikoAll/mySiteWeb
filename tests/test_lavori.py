@@ -72,6 +72,19 @@ def test_every_listed_work_has_a_card_with_a_link_to_the_right_place():
         assert any(re.match(rf"https://{re.escape(host)}(/|\?|$)", h) for h in hrefs), (name, hrefs)
 
 
+PROJECT = "progetto-sito-traslochi-malusardi.html"
+
+
+def test_malusardi_card_links_to_the_project_page():
+    cards = {c["name"].strip(): c for c in parsed().cards}
+    assert PROJECT in cards["traslochimalusardi.it"]["hrefs"]
+
+
+def test_project_page_links_to_the_client_site():
+    html = (ROOT / PROJECT).read_text(encoding="utf-8")
+    assert 'href="https://www.traslochimalusardi.it/"' in html
+
+
 def test_no_work_name_outside_the_listed_ones():
     """No other card, and no other external link in the main content."""
     p = parsed()
