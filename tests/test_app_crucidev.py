@@ -41,7 +41,10 @@ def test_store_links_are_the_ones_already_on_the_site():
 
 def test_has_four_faq_and_software_application_data():
     html = read(PAGE)
-    assert len(re.findall(r"<details\b", html)) == 4
+    faq = re.search(r'<section[^>]+id="domande-frequenti".*?</section>', html, re.S).group(0)
+    # h3 e p dentro .prose, come le altre pagine app: <details> non ha stile nel sito
+    assert '<div class="prose">' in faq and "<details" not in faq
+    assert len(re.findall(r"<h3\b", faq)) == 4
     assert '"@type": "SoftwareApplication"' in html
     assert "https://pikobit.it/app-crucidev.html#app" in html
 
@@ -58,6 +61,21 @@ def test_does_not_name_ai_agents_before_release_1_2_0():
     low = read(PAGE).lower()
     for bad in ("agenti ai", "agente ai", "ai agent", "claude"):
         assert bad not in low, bad
+
+
+def test_does_not_show_ai_agents_screenshots():
+    # il percorso agenti AI si vede dentro queste immagini, non nel testo
+    html = read(PAGE)
+    for bad in ("crucidev-scelta", "crucidev-agenti-ai", "crucidev-livelli", "crucidev-griglia"):
+        assert bad not in html, bad
+
+
+def test_describes_only_real_features():
+    low = main_text().lower()
+    for bad in ("per imparare", "giocare o imparare", "giocare e imparare"):
+        assert bad not in low, bad
+    for real in ("junior", "middle", "senior", "ripasso", "coin", "sfida del giorno"):
+        assert real in low, real
 
 
 def test_in_sitemap_and_linked_from_lavori():
