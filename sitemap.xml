@@ -12,7 +12,7 @@
     </url>
     <url>
         <loc>https://pikobit.it/lavori.html</loc>
-        <lastmod>2026-11-29</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <priority>0.8</priority>
     </url>
     <url>
@@ -506,6 +506,11 @@
         <loc>https://pikobit.it/pienogiusto/privacy/</loc>
         <lastmod>2026-11-20</lastmod>
         <priority>0.3</priority>
+    </url>
+    <url>
+        <loc>https://pikobit.it/app-crucidev.html</loc>
+        <lastmod>2026-12-07</lastmod>
+        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://pikobit.it/app-pienogiusto.html</loc>

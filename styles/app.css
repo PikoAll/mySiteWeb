@@ -135,6 +135,10 @@
   .shots li {
     flex: initial;
   }
+  .app-hero .shots-due {
+    grid-template-columns: repeat(2, minmax(0, 240px));
+    justify-content: center;
+  }
 }
 
 /* Home: sezione «Le nostre app». Righe piatte, niente card dentro altre card. */
