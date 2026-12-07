@@ -15,7 +15,7 @@ H1_RE = re.compile(r"<h1[^>]*>(.*?)</h1>", re.S | re.I)
 
 # Tabella di docs/SEO.md: pagina -> frase chiave (minuscola) in title e h1.
 KEYWORDS = {
-    "programmatore-monopoli.html": "siti web a monopoli",
+    "programmatore-monopoli.html": "programmatore a monopoli",
     "realizzazione-siti-web-monopoli.html": "realizzazione siti web a monopoli",
     "web-designer-monopoli.html": "web designer a monopoli",
     "gestionali-monopoli.html": "gestionali su misura a monopoli",
