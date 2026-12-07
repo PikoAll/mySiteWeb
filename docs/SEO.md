@@ -27,8 +27,8 @@ bersaglio:
 | Pagina | Parola chiave principale | Dove sta la parola esatta |
 |---|---|---|
 | Home (`index.html`) | programmatore e web designer a Monopoli | title, testo |
-| `programmatore-monopoli.html` | realizzazione / creazione siti web a Monopoli | title, h1 |
-| `realizzazione-siti-web-monopoli.html` | realizzazione siti web a Monopoli (pagina dedicata dal 30/11/2026; la frase è ancora anche nella pagina Monopoli: tenere d'occhio la sovrapposizione in Search Console) | title, h1 |
+| `programmatore-monopoli.html` | programmatore a Monopoli | title, h1 |
+| `realizzazione-siti-web-monopoli.html` | realizzazione siti web a Monopoli (l'unica con questa frase nel title) | title, h1 |
 | `web-designer-monopoli.html` | web designer a Monopoli (siti su misura) | title, h1 |
 | `gestionali-monopoli.html` | gestionali su misura a Monopoli | title, h1 |
 | `sviluppo-software-monopoli.html` | sviluppo software a Monopoli (software su misura, automazioni, integrazioni, backend Java) | title, h1 |
@@ -43,8 +43,9 @@ bersaglio:
 
 Regole che ne derivano:
 
-- La pagina Monopoli **non** usa "programmatore" o "web designer" nell'h1:
-  quelle parole, per Monopoli, sono della home.
+- La pagina Monopoli ha "Programmatore a Monopoli" in title e h1 (dal
+  07/12/2026); la home resta su "programmatore e web designer a Monopoli":
+  la sovrapposizione è parziale e va tenuta d'occhio in Search Console.
 - Le due pagine di servizio per Monopoli (`web-designer-monopoli.html`,
   `gestionali-monopoli.html`) hanno title e h1 propri e non ripetono quelli
   della home né della pagina Monopoli; linkano la home con "programmatore a
