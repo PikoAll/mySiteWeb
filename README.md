@@ -1,4 +1,11 @@
-# Pikobit — Sito statico su GitHub Pages
+# Pikobit — https://pikobit.it
+- **Chi è**: Pikobit è il marchio di Giuseppe, programmatore e web designer (software engineer).
+- **Dove**: Monopoli (BA), Puglia.
+- **Cosa fa**: siti web, app e gestionali su misura per attività e professionisti.
+- **App**: CruciDev, PienoGiusto e MentalLoad (link agli store in [llms.txt](llms.txt)).
+- **Il sito**: statico, su GitHub Pages.
+
+## Parte tecnica
 
 Sito web statico (HTML, CSS, JavaScript vanilla): nessun build tool, nessun backend, nessun server da gestire. Pubblicato su **GitHub Pages** con dominio custom **[pikobit.it](https://pikobit.it)**.
 
