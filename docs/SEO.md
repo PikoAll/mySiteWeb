@@ -29,6 +29,7 @@ bersaglio:
 | Home (`index.html`) | programmatore e web designer a Monopoli | title, testo |
 | `programmatore-monopoli.html` | programmatore a Monopoli | title, h1 |
 | `realizzazione-siti-web-monopoli.html` | realizzazione siti web a Monopoli (l'unica con questa frase nel title) | title, h1 |
+| `siti-web-turismo-monopoli.html` | siti web per B&B e ristoranti a Monopoli (B&B, case vacanze, ristoranti) | title, h1 |
 | `web-designer-monopoli.html` | web designer a Monopoli (siti su misura) | title, h1 |
 | `gestionali-monopoli.html` | gestionali su misura a Monopoli | title, h1 |
 | `sviluppo-software-monopoli.html` | sviluppo software a Monopoli (software su misura, automazioni, integrazioni, backend Java) | title, h1 |
