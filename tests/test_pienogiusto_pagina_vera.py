@@ -52,7 +52,7 @@ def test_cinque_domande_visibili_uguali_a_quelle_del_faqpage():
     visibili = [" ".join(_testo(h).split()) for h in re.findall(r"<h3>(.*?)</h3>", sez, re.S)]
     risposte = [" ".join(_testo(p).split()) for p in re.findall(r"<p>(.*?)</p>", sez, re.S)]
     faq = _faq_jsonld()["mainEntity"]
-    assert len(visibili) == 5
+    assert len(visibili) == 6  # 5 originali + «app italiana» (card #135)
     assert [q["name"] for q in faq] == visibili
     assert [q["acceptedAnswer"]["text"] for q in faq] == risposte
 
