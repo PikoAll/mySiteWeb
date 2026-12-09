@@ -45,6 +45,33 @@ def test_store_links_match_the_site():
     assert stores <= site
 
 
+def _about_towns():
+    about = " ".join((ROOT / "about.html").read_text(encoding="utf-8").split())
+    m = re.search(r"seguendo di persona clienti a (.+?)\.\s*</p>", about)
+    assert m, "elenco dei comuni non trovato in about.html"
+    return [t.strip() for t in re.split(r",| e ", m.group(1)) if t.strip()]
+
+
+def test_in_breve_has_identity_towns_profiles_and_sites():
+    text = LLMS.read_text(encoding="utf-8")
+    assert "## In breve" in text
+    towns = _about_towns()
+    assert len(towns) >= 10
+    needles = ["Alaimo", "linkedin.com/in/giuseppe-alaimo", "lezioni.pikobit.it",
+               "portfolio.pikobit.it", "maps?cid=", "instagram.com", "youtube.com"] + towns
+    for needle in needles:
+        assert needle in text, needle
+
+
+def test_in_breve_addresses_already_on_the_site():
+    html = "\n".join(f.read_text(encoding="utf-8") for f in ROOT.glob("*.html"))
+    text = LLMS.read_text(encoding="utf-8")
+    external = re.findall(r"https://(?!pikobit\.it|apps\.apple\.com|play\.google\.com)[^\s)\"'<>]+", text)
+    assert len(external) >= 6
+    for u in external:
+        assert u.rstrip(".,;") in html, u
+
+
 def test_readme_opens_with_facts():
     head = "\n".join((ROOT / "README.md").read_text(encoding="utf-8").splitlines()[:5])
     for needle in ("Pikobit", "Monopoli", "https://pikobit.it"):
