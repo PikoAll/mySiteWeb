@@ -32,9 +32,9 @@ test("home -> zones link -> dove lavoro", async ({ page }) => {
   await expect(page).toHaveURL(/dove-lavoro\.html$/);
 });
 
-test("home hero: 'Monopoli' links the Monopoli page", async ({ page }) => {
+test("home hero: 'programmatore a Monopoli' links the Monopoli page", async ({ page }) => {
   await page.goto("index.html");
-  await page.locator(".intro-container p a", { hasText: /^Monopoli$/ }).click();
+  await page.locator(".intro-container p a", { hasText: /^programmatore a Monopoli$/ }).click();
   await expect(page).toHaveURL(/programmatore-monopoli\.html$/);
 });
 
