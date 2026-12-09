@@ -47,8 +47,10 @@ def test_titolo_e_h1_cominciano_con_programmatore_a_monopoli(tag):
     assert tag_text(MAIN_PAGE, tag).startswith("Programmatore a Monopoli")
 
 
-def test_titolo_e_h1_dicono_la_stessa_cosa():
-    assert tag_text(MAIN_PAGE, "title") == tag_text(MAIN_PAGE, "h1") + " | Pikobit"
+def test_titolo_contiene_l_h1():
+    # Dalla card #148 il title aggiunge «(BA)» e un sottotitolo all'h1.
+    assert tag_text(MAIN_PAGE, "title").startswith(tag_text(MAIN_PAGE, "h1") + " (BA)")
+    assert tag_text(MAIN_PAGE, "title").endswith(" | Pikobit")
 
 
 @pytest.mark.parametrize("page", [MAIN_PAGE, "web-designer-monopoli.html"])

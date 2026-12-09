@@ -15,7 +15,7 @@ TITLE_INVARIATI = {
     "index.html": "Programmatore e Web Designer a Monopoli: app | Pikobit",
     "programmatore-conversano.html": "Web Designer e Programmatore a Conversano | Pikobit",
     "programmatore-putignano.html": "Programmatore e Web Designer a Putignano | Pikobit",
-    "programmatore-monopoli.html": "Programmatore a Monopoli: siti e software | Pikobit",
+    "programmatore-monopoli.html": "Programmatore a Monopoli (BA) · Siti web e app | Pikobit",  # card #148
 }
 VECCHIE = {
     "index.html": "Programmatore e web designer a Monopoli: siti web, app e gestionali su misura per attività e professionisti in Puglia. Preventivo gratuito.",
@@ -23,7 +23,8 @@ VECCHIE = {
     "programmatore-putignano.html": "Programmatore e web designer a Putignano: siti web, cataloghi online e gestionali su misura per negozi, commercio e aziende. Preventivo gratuito.",
     "programmatore-monopoli.html": "Programmatore a Monopoli: siti web, app e software su misura per attività e professionisti. Vengo da te o lavoriamo da remoto. Preventivo gratuito.",
 }
-INVITI = ("Scrivimi", "Chiedi", "Richiedi", "Chiama")
+# L'ultimo invito è la chiusura della description di Monopoli (card #148).
+INVITI = ("Scrivimi", "Chiedi", "Richiedi", "Chiama", "Preventivo gratuito, anche da remoto")
 
 
 def _meta(pagina, attr, nome):
