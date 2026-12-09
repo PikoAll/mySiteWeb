@@ -44,7 +44,7 @@ def test_has_four_faq_and_software_application_data():
     faq = re.search(r'<section[^>]+id="domande-frequenti".*?</section>', html, re.S).group(0)
     # h3 e p dentro .prose, come le altre pagine app: <details> non ha stile nel sito
     assert '<div class="prose">' in faq and "<details" not in faq
-    assert len(re.findall(r"<h3\b", faq)) == 4
+    assert len(re.findall(r"<h3\b", faq)) == 5  # 4 originali + «app italiana» (card #135)
     assert '"@type": "SoftwareApplication"' in html
     assert "https://pikobit.it/app-crucidev.html#app" in html
 
