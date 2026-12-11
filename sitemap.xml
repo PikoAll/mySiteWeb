@@ -52,13 +52,13 @@
     </url>
     <url>
         <loc>https://pikobit.it/resources.html</loc>
-        <lastmod>2026-11-28</lastmod>
+        <lastmod>2026-12-11</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pikobit.it/blog/</loc>
-        <lastmod>2026-11-28</lastmod>
+        <lastmod>2026-12-11</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -410,6 +410,16 @@
     <url>
         <loc>https://pikobit.it/blog/2026-11-28-attivita-invisibile-google-diagnosi.html</loc>
         <lastmod>2026-11-28</lastmod>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://pikobit.it/blog/2026-12-11-mg4-urban-art-car-temi-css.html</loc>
+        <lastmod>2026-12-11</lastmod>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://pikobit.it/blog/2026-12-11-software-puglia-a-chi-rivolgersi.html</loc>
+        <lastmod>2026-12-11</lastmod>
         <priority>0.6</priority>
     </url>
     <url>
