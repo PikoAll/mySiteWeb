@@ -35,6 +35,12 @@ def test_nomina_entrambi_gli_store_di_crucidev():
     assert "App Store" in s and "Google Play" in s
 
 
+def test_mentalload_e_su_google_play_senza_presto():
+    s = _sezione()
+    assert "arrivano presto" not in s
+    assert "https://play.google.com/store/apps/details?id=it.pikobit.mentalload" in s
+
+
 def test_senza_eyebrow_e_card_annidate():
     s = _sezione()
     assert "eyebrow" not in s and "kicker" not in s
