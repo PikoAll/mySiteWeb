@@ -13,7 +13,7 @@ PAGINE = [
 ]
 TITLE_INVARIATI = {
     "index.html": "Programmatore e Web Designer a Monopoli | Pikobit",
-    "programmatore-conversano.html": "Web Designer e Programmatore a Conversano | Pikobit",
+    "programmatore-conversano.html": "Web Designer a Conversano e Programmatore | Pikobit",  # card #167
     "programmatore-putignano.html": "Programmatore e Web Designer a Putignano | Pikobit",
     "programmatore-monopoli.html": "Programmatore a Monopoli (BA) · Siti web e app | Pikobit",  # card #148
 }
@@ -87,6 +87,18 @@ def test_web_designer_monopoli_prezzo_e_nome():
     assert len(d) <= 155, len(d)
     assert _meta(p, "property", "og:description") == d
     assert _meta(p, "name", "twitter:description") == d
+
+
+def test_conversano_offerta_h1_e_link():
+    p = "programmatore-conversano.html"
+    d = _desc(p)
+    assert "390 €" in d and any(i in d for i in INVITI)
+    assert len(d) <= 155, len(d)
+    testo = (ROOT / p).read_text(encoding="utf-8")
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", testo, re.S).group(1)
+    # L'h1 richiesto è «Web designer e programmatore a Conversano».
+    assert h1.lower().startswith("web designer") and h1.endswith("a Conversano")
+    assert 'href="sito-e-scheda-google-390.html"' in testo or 'href="/sito-e-scheda-google-390.html"' in testo
 
 
 def test_seo_head_verifica():
