@@ -11,6 +11,7 @@ APPSTORE = {
     "MentalLoad": "https://apps.apple.com/it/app/mentalload/id6837226677",
 }
 PLAY_CRUCIDEV = "https://play.google.com/store/apps/details?id=it.pikobit.crucidev"
+PLAY_MENTALLOAD = "https://play.google.com/store/apps/details?id=it.pikobit.mentalload"
 
 
 def _app(nome):
@@ -46,13 +47,22 @@ def test_crucidev_ha_entrambi_i_bottoni_ufficiali():
     assert "per Android" not in b
 
 
-def test_pienogiusto_e_mentalload_app_store_e_presto_su_play():
-    for nome in ("PienoGiusto", "MentalLoad"):
-        b = _app(nome)
-        assert f'href="{APPSTORE[nome]}"' in b
-        assert "images/apps/badge-app-store-it.svg" in b
-        assert b.count("presto su Google Play") == 1
-        assert len(_shots(b)) == 3
+def test_pienogiusto_app_store_e_presto_su_play():
+    b = _app("PienoGiusto")
+    assert f'href="{APPSTORE["PienoGiusto"]}"' in b
+    assert "images/apps/badge-app-store-it.svg" in b
+    assert b.count("presto su Google Play") == 1
+    assert len(_shots(b)) == 3
+
+
+def test_mentalload_ha_entrambi_i_bottoni_ufficiali():
+    b = _app("MentalLoad")
+    assert f'href="{APPSTORE["MentalLoad"]}"' in b
+    assert f'href="{PLAY_MENTALLOAD}"' in b
+    assert "images/apps/badge-app-store-it.svg" in b
+    assert "images/apps/badge-google-play-it.webp" in b
+    assert "presto su Google Play" not in b
+    assert len(_shots(b)) == 3
 
 
 def test_nessun_testo_vecchio_sulle_app():
