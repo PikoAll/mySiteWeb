@@ -50,8 +50,8 @@ def test_cinque_domande_visibili_uguali_a_quelle_del_faqpage():
     assert [q["acceptedAnswer"]["text"] for q in faq] == risposte
 
 
-def test_nessun_link_a_google_play():
-    assert "play.google.com" not in PAGE
+def test_link_a_google_play():
+    assert "play.google.com/store/apps/details?id=it.pikobit.mentalload" in PAGE
     assert "apps.apple.com/it/app/mentalload/id6837226677" in PAGE
 
 
