@@ -9,6 +9,8 @@ APPS = {
     "app-mentalload.html": ("MentalLoad", "https://apps.apple.com/it/app/mentalload/id6837226677", "mentalload"),
 }
 
+PLAY_MENTALLOAD = "play.google.com/store/apps/details?id=it.pikobit.mentalload"
+
 
 def read(name):
     return (ROOT / name).read_text(encoding="utf-8")
@@ -23,8 +25,27 @@ def test_each_app_page_has_title_description_h1_and_store_link():
         assert 70 <= len(desc) <= 155, (page, len(desc))
         assert len(re.findall(r"<h1\b", html)) == 1, page
         assert f'href="{link}"' in html, page
-        assert "presto su Google Play" in html, page
+        if page == "app-mentalload.html":
+            assert PLAY_MENTALLOAD in html, page
+            assert "presto su Google Play" not in html, page
+            assert "Non ancora" not in html, page
+            assert "badge-google-play-it.webp" in html, page
+        else:
+            assert "presto su Google Play" in html, page
         assert "badge-app-store-it.svg" in html, page
+
+
+def test_mentalload_android_su_google_play_nel_testo_e_nel_jsonld():
+    import json
+    html = read("app-mentalload.html")
+    assert html.count(PLAY_MENTALLOAD) >= 2  # badge + testo
+    assert "l&#x27;app per iPhone e Android" in html
+    answer = "Sì: MentalLoad è su Google Play e su App Store."
+    assert answer in html
+    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    assert blocks
+    data = [json.loads(b) for b in blocks]
+    assert answer in json.dumps(data, ensure_ascii=False)
 
 
 def test_each_app_page_has_real_screenshots_that_exist_with_alt_and_size():

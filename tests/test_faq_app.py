@@ -15,6 +15,7 @@ NEGOZI = {
     "https://apps.apple.com/it/app/crucidev/id6836021115",
     "https://play.google.com/store/apps/details?id=it.pikobit.crucidev",
     "https://apps.apple.com/it/app/mentalload/id6837226677",
+    "https://play.google.com/store/apps/details?id=it.pikobit.mentalload",
     "https://apps.apple.com/it/app/pienogiusto/id6837226724",
 }
 
