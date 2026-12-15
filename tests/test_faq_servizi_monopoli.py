@@ -84,16 +84,50 @@ def test_ai_answer_links_contact_page_in_visible_html(page):
     assert 'href="contact.html"' in m.group(1)
 
 
-@pytest.mark.parametrize("page", AI_QUESTION)
-def test_no_euro_figures_in_faq(page):
+COST_QUESTION = {
+    "realizzazione-siti-web-monopoli.html": r"Quanto costa un sito web professionale per un negozio a Monopoli",
+    "programmatore-monopoli.html": r"Quanto costa un sito web o un gestionale su misura",
+}
+
+
+def _cost(page):
+    src, qs = _faq(page)
+    q = next(q for q in qs if re.search(COST_QUESTION[page], q["name"], re.I))
+    return src, q
+
+
+@pytest.mark.parametrize("page", COST_QUESTION)
+def test_only_the_cost_answer_has_euro_figures(page):
     _, qs = _faq(page)
     for q in qs:
-        assert not re.search(r"€|euro|\d\s*€", q["acceptedAnswer"]["text"], re.I)
+        has_euro = re.search(r"€|euro", q["acceptedAnswer"]["text"], re.I)
+        if re.search(COST_QUESTION[page], q["name"], re.I):
+            assert has_euro
+        elif page in AI_QUESTION:
+            assert not has_euro
 
 
-def test_cost_answer_only_reuses_programmatore_monopoli_wording():
-    _, qs = _faq("realizzazione-siti-web-monopoli.html")
-    q = next(q for q in qs if re.search(AI_QUESTION["realizzazione-siti-web-monopoli.html"], q["name"], re.I))
+@pytest.mark.parametrize("page", COST_QUESTION)
+def test_cost_answer_starts_with_real_price_in_json_and_visible(page):
+    src, q = _cost(page)
     ans = q["acceptedAnswer"]["text"]
-    assert "un sito vetrina e un gestionale con più utenti sono lavori molto diversi" in ans
+    assert "390 €" in ans
+    assert ans.index("390 €") < 120
     assert "il preventivo è gratuito" in ans
+    assert "10-15 €" in ans  # the only other figure: domain, as on sito-e-scheda-google-390
+    m = re.search(
+        r"<h3>\s*" + re.escape(html.escape(q["name"], quote=False)) + r"\s*</h3>\s*<p>(.*?)</p>",
+        src,
+        re.S,
+    )
+    assert m
+    visible = _norm(re.sub(r"<[^>]+>", "", m.group(1)))
+    assert "390 €" in visible
+    assert visible == _norm(ans)
+    assert 'href="sito-e-scheda-google-390.html"' in m.group(1)
+    assert 'href="contact.html"' in m.group(1)
+
+
+def test_cost_answers_identical_on_both_pages():
+    answers = [_cost(p)[1]["acceptedAnswer"]["text"] for p in COST_QUESTION]
+    assert answers[0] == answers[1]
