@@ -12,7 +12,7 @@ PAGINE = [
     "programmatore-monopoli.html",
 ]
 TITLE_INVARIATI = {
-    "index.html": "Programmatore e Web Designer a Monopoli: app | Pikobit",
+    "index.html": "Programmatore e Web Designer a Monopoli | Pikobit",
     "programmatore-conversano.html": "Web Designer e Programmatore a Conversano | Pikobit",
     "programmatore-putignano.html": "Programmatore e Web Designer a Putignano | Pikobit",
     "programmatore-monopoli.html": "Programmatore a Monopoli (BA) · Siti web e app | Pikobit",  # card #148
@@ -78,6 +78,15 @@ def test_title_invariato():
         testo = (ROOT / p).read_text(encoding="utf-8")
         t = re.search(r"<title>(.*?)</title>", testo, re.S).group(1).strip()
         assert t == TITLE_INVARIATI[p], p
+
+
+def test_web_designer_monopoli_prezzo_e_nome():
+    p = "web-designer-monopoli.html"
+    d = _desc(p)
+    assert "390 €" in d and "Giuseppe" in d
+    assert len(d) <= 155, len(d)
+    assert _meta(p, "property", "og:description") == d
+    assert _meta(p, "name", "twitter:description") == d
 
 
 def test_seo_head_verifica():

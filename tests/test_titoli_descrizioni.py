@@ -18,7 +18,7 @@ PAGES = sorted(
     str(p.relative_to(ROOT)) for p in ROOT.rglob("*.html")
     if not build_site.excluded(p.relative_to(ROOT))
 )
-SERVICE_WORDS = re.compile(r"\b(app|siti web|sviluppo)\b", re.I)
+SERVICE_WORDS = re.compile(r"\b(app|siti web|sviluppo|web designer)\b", re.I)
 
 
 class Head(HTMLParser):
