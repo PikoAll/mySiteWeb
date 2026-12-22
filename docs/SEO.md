@@ -38,6 +38,7 @@ bersaglio:
 | `custom-software.html` | sviluppo software e gestionali su misura **in Puglia** | title, h1 |
 | `modern-apps.html` | sviluppatore app e applicazioni web **in Puglia** | title, h1 |
 | `lavori.html` | lavori reali di Giuseppe (traslochimalusardi.it, Crucidev, PienoGiusto, MentalLoad, portfolio, lezioni) | title, h1 |
+| `lessons.html` | ripetizioni e lezioni di programmazione a Monopoli | title, h1 |
 | `app-pienogiusto.html` | scheda app PienoGiusto (App Store, presto Google Play) | PienoGiusto app prezzi carburante |
 | `app-mentalload.html` | scheda app MentalLoad (App Store, presto Google Play) | MentalLoad app scadenze casa e auto |
 | `programmatore-<città>.html` (13 città, Turi compresa) | programmatore e web designer a *città* | title, h1 |
