@@ -505,7 +505,8 @@ def verify_page(html, rel):
     if (BLOG_SUFFIX_RE.search(title) if blog else "PikoBit" in title + (_meta(head, "property", "og:title") or "")):
         problems.append('brand written "PikoBit" in the title (use "Pikobit")')
     text = _text(title)
-    if not blog and not text.endswith(TITLE_SUFFIX):
+    # La home (card #173) comincia con il nome: niente suffisso.
+    if not blog and rel != "index.html" and not text.endswith(TITLE_SUFFIX):
         problems.append(f'title does not end with "{TITLE_SUFFIX}"')
     if len(text) > TITLE_MAX:
         problems.append(f"title longer than {TITLE_MAX} characters ({len(text)})")
