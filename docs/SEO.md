@@ -26,7 +26,7 @@ bersaglio:
 
 | Pagina | Parola chiave principale | Dove sta la parola esatta |
 |---|---|---|
-| Home (`index.html`) | programmatore e web designer a Monopoli | title, testo |
+| Home (`index.html`) | Pikobit (nome) e Giuseppe Alaimo | title, h1 |
 | `programmatore-monopoli.html` | programmatore a Monopoli | title, h1 |
 | `realizzazione-siti-web-monopoli.html` | realizzazione siti web a Monopoli (l'unica con questa frase nel title) | title, h1 |
 | `siti-web-turismo-monopoli.html` | siti web per B&B e ristoranti a Monopoli (B&B, case vacanze, ristoranti) | title, h1 |
@@ -44,14 +44,13 @@ bersaglio:
 
 Regole che ne derivano:
 
-- La pagina Monopoli ha "Programmatore a Monopoli" in title e h1 (dal
-  07/12/2026); la home resta su "programmatore e web designer a Monopoli":
-  la sovrapposizione è parziale e va tenuta d'occhio in Search Console.
+- "a Monopoli" resta solo alle pagine Monopoli: la pagina Monopoli ha
+  "Programmatore a Monopoli" in title e h1 (dal 07/12/2026); la home (dal
+  22/12/2026, card #173) ha title e h1 sul nome Pikobit e non compete più.
 - Le due pagine di servizio per Monopoli (`web-designer-monopoli.html`,
   `gestionali-monopoli.html`) hanno title e h1 propri e non ripetono quelli
   della home né della pagina Monopoli; linkano la home con "programmatore a
-  Monopoli". Il title della home contiene ancora "Web Designer a Monopoli":
-  la sovrapposizione è parziale e va tenuta d'occhio in Search Console.
+  Monopoli".
 - Le pagine servizio dicono "in Puglia", mai "a Monopoli e in Puglia", così
   non competono con la pagina Monopoli.
 - Chi linka la pagina Monopoli usa il testo "Siti web a Monopoli"; chi vuole
