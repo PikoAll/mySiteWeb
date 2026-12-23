@@ -9,8 +9,10 @@ BASE = "https://lezioni.pikobit.it"
 PATHS = [
     "/palestra/sql/1", "/palestra/sql/2", "/palestra/sql/3",
     "/palestra/rete/1", "/palestra/rete/2", "/palestra/rete/3", "/palestra/rete/4",
-    "/ripetizioni-informatica-online", "/ripetizioni-matematica-monopoli",
+    "/ripetizioni-informatica-online",
 ]
+# Card #177: la pagina di matematica ora sta su pikobit.it
+LOCALI = ["ripetizioni-matematica-monopoli.html"]
 VIETATI = {"clicca qui", "qui", "link", "vai"}
 
 
@@ -27,9 +29,9 @@ def test_sezione_prima_del_footer_dentro_main():
 
 def test_nove_link_con_testo_descrittivo():
     sec = _section()
-    for p in PATHS:
-        m = re.search(r'<a\b[^>]*href="%s"[^>]*>(.*?)</a>' % re.escape(BASE + p), sec, re.S)
-        assert m, f"link mancante: {p}"
+    for url in [BASE + p for p in PATHS] + LOCALI:
+        m = re.search(r'<a\b[^>]*href="%s"[^>]*>(.*?)</a>' % re.escape(url), sec, re.S)
+        assert m, f"link mancante: {url}"
         testo = re.sub(r"\s+", " ", m.group(1)).strip().lower()
         assert len(testo) > 10 and testo not in VIETATI
 
