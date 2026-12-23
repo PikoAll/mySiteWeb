@@ -7,7 +7,7 @@ PAGE = Path(__file__).resolve().parent.parent / "dove-lavoro.html"
 
 EXPECTED = {
     "https://lezioni.pikobit.it/ripetizioni-monopoli": "ripetizioni a Monopoli",
-    "ripetizioni-matematica-monopoli.html": "ripetizioni di matematica",
+    "https://lezioni.pikobit.it/ripetizioni-matematica-monopoli": "ripetizioni di matematica",
     "https://lezioni.pikobit.it/palestra/": "palestra di esercizi gratuita",
 }
 

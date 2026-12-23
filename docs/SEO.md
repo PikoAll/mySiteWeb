@@ -39,13 +39,13 @@ bersaglio:
 | `modern-apps.html` | sviluppatore app e applicazioni web **in Puglia** | title, h1 |
 | `lavori.html` | lavori reali di Giuseppe (traslochimalusardi.it, Crucidev, PienoGiusto, MentalLoad, portfolio, lezioni) | title, h1 |
 | `lessons.html` | ripetizioni e lezioni di programmazione a Monopoli | title, h1 |
-| `ripetizioni-matematica-monopoli.html` | ripetizioni di matematica a Monopoli | title, h1 |
 | `app-pienogiusto.html` | scheda app PienoGiusto (App Store, presto Google Play) | PienoGiusto app prezzi carburante |
 | `app-mentalload.html` | scheda app MentalLoad (App Store, presto Google Play) | MentalLoad app scadenze casa e auto |
 | `programmatore-<città>.html` (13 città, Turi compresa) | programmatore e web designer a *città* | title, h1 |
 
 Regole che ne derivano:
 
+- lezioni.pikobit.it è un sito a parte (Giuseppe, 23/12/2026): le sue pagine non si copiano né si spostano su pikobit.it.
 - "a Monopoli" resta solo alle pagine Monopoli: la pagina Monopoli ha
   "Programmatore a Monopoli" in title e h1 (dal 07/12/2026); la home (dal
   22/12/2026, card #173) ha title e h1 sul nome Pikobit e non compete più.
