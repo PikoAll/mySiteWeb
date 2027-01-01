@@ -140,6 +140,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
+// Footer ©: always the current year. Here, not in the HTML, so the articles
+// published by the weekly script get it too.
+document.querySelectorAll("footer p").forEach((p) => {
+  if (p.textContent.startsWith("©"))
+    p.textContent = p.textContent.replace(/\d{4}/, new Date().getFullYear());
+});
+
 // Reveal on scroll: only sections below the fold, only with JS (never the LCP).
 (() => {
   if (
