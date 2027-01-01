@@ -52,13 +52,13 @@
     </url>
     <url>
         <loc>https://pikobit.it/resources.html</loc>
-        <lastmod>2026-12-25</lastmod>
+        <lastmod>2027-01-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://pikobit.it/blog/</loc>
-        <lastmod>2026-12-25</lastmod>
+        <lastmod>2027-01-01</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -440,6 +440,16 @@
     <url>
         <loc>https://pikobit.it/blog/2026-12-25-programmi-per-smartphone-tre-lettere.html</loc>
         <lastmod>2026-12-25</lastmod>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://pikobit.it/blog/2027-01-01-sviluppatori-ai-cosa-vale-imparare.html</loc>
+        <lastmod>2027-01-01</lastmod>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://pikobit.it/blog/2027-01-01-creazione-siti-web-da-dove-partire.html</loc>
+        <lastmod>2027-01-01</lastmod>
         <priority>0.6</priority>
     </url>
     <url>
